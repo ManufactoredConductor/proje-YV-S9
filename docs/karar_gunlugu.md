@@ -134,3 +134,17 @@ Kayıtlar kararın yazıldığı günün tarihini taşır ve sonradan düzenlenm
 - Gerekçe: Kişi ve alt tipi iki ayrı komutla eklenir, ilk komuttan sonra kural geçici olarak bozuktur. Denetimin COMMIT'te yapılması buna izin verir.
 - Bedeli: Hata, hatalı komutta değil COMMIT anında görünür.
 - Yazan: Yusuf Veisoğlu
+
+## KG-18 · 2026-12-29 · M5 olgu tablosunun tanesi
+- Seçenekler: Oturum başına bir satır; günlük şube özeti; rezervasyon başına bir satır
+- Seçilen: Rezervasyon başına bir satır, oturum_id dejenere boyut
+- Gerekçe: Kohort raporu üye düzeyini, öncelik raporu tek rezervasyonu gerektirir. İnce taneden özete gidilir, özetten ayrıntıya dönülemez.
+- Bedeli: kontenjan her satırda yinelenir ve doğrudan toplanamaz; önce oturuma göre gruplamak gerekir.
+- Yazan: Yusuf Veisoğlu
+
+## KG-19 · 2026-12-29 · Yıldız şemanın yüklenmesi
+- Seçenekler: Her gece silip yeniden yüklemek; tetikleyiciyle anlık yüklemek; MERGE ile farkları yazmak
+- Seçilen: analitik.artimli_yukle() içinde MERGE; boyutlarda tip 1 (üzerine yazma)
+- Gerekçe: MERGE yeni, değişen ve silinen satırı tek komutta işler ve iki kez çalışınca satır çoğaltmaz. Tetikleyici her rezervasyonu yavaşlatırdı.
+- Bedeli: Her çalıştırma kaynağın tamamını okur; panel en çok bir gün eskidir; boyutta değişen adın eski hâli kalmaz.
+- Yazan: Yusuf Veisoğlu

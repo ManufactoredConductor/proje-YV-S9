@@ -53,7 +53,7 @@ Süslü ayraç içindekiler yinelenen gruptur. Bir hücrede birden çok değer o
 | F4 | paket_ad → kapsam, sure_ay |
 | F5 | paket_ad, satis_tarihi → ucret |
 | F6 | fis_no, sira_no → d_baslangic, d_bitis |
-| Ç1 | uye_no →→ telefon (çok değerli bağımlılık) |
+| ÇB1 | uye_no →→ telefon (çok değerli bağımlılık) |
 
 ### 2.3 1NF
 
@@ -77,7 +77,7 @@ FIS1 içinde F2, F3, F4 ve F5 geçişlidir: şube ili fişe değil şubeye bağl
 - UCRET(**paket_ad, satis_tarihi**, ucret)
 - FIS(**fis_no**, satis_tarihi, baslangic, bitis, sube_ad, uye_no, paket_ad)
 - DONDURMA değişmez.
-- FIS_TELEFON yerine UYE_TELEFON(**uye_no, telefon**): telefon fişe değil üyeye aittir (Ç1). Aksi hâlde aynı üyenin her fişinde telefonları yinelenirdi.
+- FIS_TELEFON yerine UYE_TELEFON(**uye_no, telefon**): telefon fişe değil üyeye aittir (ÇB1). Aksi hâlde aynı üyenin her fişinde telefonları yinelenirdi.
 
 ### 2.6 BCNF
 
@@ -85,7 +85,7 @@ Her tabloda aşikâr olmayan her FB'nin sol tarafı anahtardır: F1 FIS'te, F2 S
 
 ### 2.7 Kayıpsız mı, bağımlılık koruyucu mu?
 
-- **Kayıpsızdır.** İkiye bölmenin her adımında ortak sütunlar parçalardan birinin anahtarıdır: FIS ∩ SUBE = {sube_ad}, FIS ∩ UYE = {uye_no}, FIS ∩ PAKET = {paket_ad}, FIS ∩ UCRET = {paket_ad, satis_tarihi}, FIS ∩ DONDURMA = {fis_no}. Telefonda ortak sütun uye_no'dur ve bölme Ç1'e dayanır. Dondurması ya da telefonu olmayan fişi geri kurarken dış birleştirme kullanılır.
+- **Kayıpsızdır.** İkiye bölmenin her adımında ortak sütunlar parçalardan birinin anahtarıdır: FIS ∩ SUBE = {sube_ad}, FIS ∩ UYE = {uye_no}, FIS ∩ PAKET = {paket_ad}, FIS ∩ UCRET = {paket_ad, satis_tarihi}, FIS ∩ DONDURMA = {fis_no}. Telefonda ortak sütun uye_no'dur ve bölme ÇB1'e dayanır. Dondurması ya da telefonu olmayan fişi geri kurarken dış birleştirme kullanılır.
 - **Bağımlılık koruyucudur.** F1–F6'nın her biri tek bir tablonun içinde kalır, denetimi için birleştirme gerekmez.
 
 ### 2.8 Şemadaki karşılığı

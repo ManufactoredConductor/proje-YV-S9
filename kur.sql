@@ -16,4 +16,5 @@ END $$;
 \ir sql/V3__veri.sql
 \ir sql/V4__gorunumler.sql
 \ir sql/V5__fonksiyon_tetikleyici.sql
+\ir sql/V6__m5_yildiz_sema.sql
 \echo 'Kurulum tamamlandi.'

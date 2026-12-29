@@ -3,6 +3,7 @@
 Birincil anahtar **kalın**, yabancı anahtar *eğik* yazılmıştır.
 
 ## Adım 1 · Güçlü varlıklar
+
 | Varlık | Tablo |
 |---|---|
 | Kişi | kisi(**kisi_id**, ad, soyad, eposta, dogum_tarihi). Bileşik nitelik ad_soyad, bileşenleri olan ad ve soyad sütunlarına açıldı. |
@@ -16,6 +17,7 @@ Birincil anahtar **kalın**, yabancı anahtar *eğik* yazılmıştır.
 
 ## Adım 2 · Zayıf varlıklar
 Sahibinin anahtarı ile kısmi anahtar birlikte birincil anahtar olur.
+
 | Zayıf varlık | Sahibi | Tablo |
 |---|---|---|
 | Salon | Şube | salon(***sube_id*, salon_no**, ad, kapasite) |
@@ -27,6 +29,7 @@ Modelde 1:1 ilişki yoktur; bu adımda tablo ya da sütun oluşmadı.
 
 ## Adım 4 · 1:N ilişkiler
 "Bir" tarafının anahtarı "çok" tarafına yabancı anahtar olarak eklendi.
+
 | İlişki | Eklenen yabancı anahtar |
 |---|---|
 | Üye, üyeliğe sahiptir | uyelik.*uye_id* |
@@ -42,12 +45,14 @@ Modelde 1:1 ilişki yoktur; bu adımda tablo ya da sütun oluşmadı.
 `ders_oturumu.brans_id` ER modelinde yoktur. Eğitmenin yetkisini bildirimsel kısıtla denetlemek için eklenmiş bilinçli bir denormalizasyondur (KG-05).
 
 ## Adım 5 · M:N ilişkiler
+
 | İlişki | Tablo |
 |---|---|
 | Eğitmen, branşta yetkindir | egitmen_brans(***egitmen_id*, *brans_id***, yetki_tarihi) |
 | Üye, oturuma rezervasyon yapar | rezervasyon(***uye_id*, *oturum_id***, durum, sira_no, talep_zamani, iptal_zamani) |
 
 ## Adım 6 · Çok değerli nitelikler
+
 | Nitelik | Tablo |
 |---|---|
 | Kişi.telefon | kisi_telefon(***kisi_id*, telefon**) |
