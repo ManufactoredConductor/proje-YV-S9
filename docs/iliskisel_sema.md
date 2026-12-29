@@ -60,7 +60,7 @@ Seçilen: üst tip ve her alt tip için ayrı tablo. uye(***uye_id***, kayit_tar
 
 - Uzmanlaşma örtüşendir: aynı kisi_id iki alt tabloda da bulunabilir. Yalnız alt tip tabloları kurulsaydı hem üye hem eğitmen olan kişinin adı iki yerde yinelenirdi.
 - Tek tablo ve tür bayrakları seçilseydi alt tipe özgü sütunlar NULL kalır, `uyelik` gibi tablolar yalnız üyelere bağlanamazdı.
-- Tam katılım (her kişi en az bir alt tipte) yabancı anahtarla ifade edilemez; ertelenmiş kısıt tetikleyicisiyle sağlanacaktır (İK-17, Aşama 2).
+- Tam katılım (her kişi en az bir alt tipte) yabancı anahtarla ifade edilemez; ertelenmiş kısıt tetikleyicisi `tg_kisi_alt_tip` ile sağlanır (İK-17).
 
 ## Sonuç
 Modelden gelen 16 tablo vardır: 8 güçlü varlık, 3 zayıf varlık, 2 alt tip, 2 M:N ilişki, 1 çok değerli nitelik. `denetim_izi` modelin değil İK-07'nin gerektirdiği teknik tablodur; toplam 17 tablo.

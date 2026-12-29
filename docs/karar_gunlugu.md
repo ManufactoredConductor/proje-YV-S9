@@ -100,3 +100,37 @@ Kayıtlar kararın yazıldığı günün tarihini taşır ve sonradan düzenlenm
 - Bedeli: Üretim betiği uzundur ve kural mantığını V5 ile yineler.
 - Yazan: Yusuf Veisoğlu
 
+## KG-13 · 2026-12-29 · Kontenjanın eşzamanlı isteklerde korunması
+- Seçenekler: Kilitsiz sayım; oturum satırını FOR UPDATE ile kilitlemek; SERIALIZABLE yalıtım ve yeniden deneme
+- Seçilen: Rezervasyon tetikleyicisi oturum satırını FOR UPDATE ile kilitler
+- Gerekçe: READ COMMITTED altında iki istek aynı boş yeri görebilir. Kilit, aynı oturuma gelen istekleri sıraya sokar; farklı oturumlar birbirini beklemez.
+- Bedeli: Çok istenen bir oturumda istekler tek tek işlenir.
+- Yazan: Yusuf Veisoğlu
+
+## KG-14 · 2026-12-29 · Rezervasyon durumunu kimin belirleyeceği
+- Seçenekler: Durumu uygulamanın göndermesi ve tetikleyicinin denetlemesi; durumu tetikleyicinin belirlemesi
+- Seçilen: INSERT'te durum ve sıra numarasını tetikleyici belirler, gönderilen değer yok sayılır
+- Gerekçe: İstek anında yer olup olmadığını yalnız kilidi tutan tetikleyici güvenle bilir. Yer açılınca bekleyen, aynı işlem içinde kaydedilir.
+- Bedeli: Geçmiş bir oturuma doğrudan 'katildi' satırı eklenemez; önce kayıt, sonra güncelleme gerekir. Listeden kaydedilen üyenin üyeliği yeniden denetlenmez, istek anındaki denetim geçerlidir.
+- Yazan: Yusuf Veisoğlu
+
+## KG-15 · 2026-12-29 · Denetim izinin kapsamı ve biçimi
+- Seçenekler: Her tablo için ayrı geçmiş tablosu; tek genel tetikleyici ve JSONB
+- Seçilen: uyelik, rezervasyon ve paket_ucreti için tek tgf_denetim_izi fonksiyonu; zaman clock_timestamp(), kullanıcı session_user
+- Gerekçe: Para ve hak doğuran üç tablo bunlardır. JSONB sayesinde sütun eklenince tetikleyici değişmez. Kayıt, işlemle aynı transaction'dadır: işlem geri alınırsa izi de kalmaz.
+- Bedeli: Her yazma ikinci bir yazma getirir. Uygulama tek veri tabanı kullanıcısıyla bağlanırsa gerçek kişi görünmez. Tablo sahibi denetim kaydını silebilir.
+- Yazan: Yusuf Veisoğlu
+
+## KG-16 · 2026-12-29 · Aylık doluluğun somutlaştırılması ve yenilenmesi
+- Seçenekler: Normal görünüm; tetikleyiciyle güncellenen özet tablo; somutlaştırılmış görünüm
+- Seçilen: mv_sube_aylik_doluluk, gecelik REFRESH MATERIALIZED VIEW CONCURRENTLY
+- Gerekçe: Rapor bitmiş oturumlara bakar, gün içinde değişmesi gerekmez. CONCURRENTLY yenileme sırasında okuyanları bekletmez.
+- Bedeli: Veri en çok bir gün eskidir; benzersiz indeks ve dışarıdan bir zamanlayıcı gerekir.
+- Yazan: Yusuf Veisoğlu
+
+## KG-17 · 2026-12-29 · Kişinin en az bir alt tipte olması (İK-17)
+- Seçenekler: Sağlamamak; kisi üzerinde tür sütunu; ertelenmiş kısıt tetikleyicisi
+- Seçilen: DEFERRABLE INITIALLY DEFERRED kısıt tetikleyicisi
+- Gerekçe: Kişi ve alt tipi iki ayrı komutla eklenir, ilk komuttan sonra kural geçici olarak bozuktur. Denetimin COMMIT'te yapılması buna izin verir.
+- Bedeli: Hata, hatalı komutta değil COMMIT anında görünür.
+- Yazan: Yusuf Veisoğlu
